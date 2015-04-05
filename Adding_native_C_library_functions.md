@@ -1,4 +1,4 @@
-Introduction
+#Introduction
 
 picoc allows you to define your own library functions. These functions are written in C using your system's native C compiler. Since the native C compiler can access the hardware this means you can add functions which give picoc control of your hardware.
 How libraries work
