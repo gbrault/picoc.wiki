@@ -6,26 +6,26 @@ picoc allows you to define your own library functions. These functions are writt
 
 Your picoc distribution contains two files which are used to define library functions for your system. If your system is called "foobar" you'll be using:
 
-    library_foobar.c - this is where the foobar-specific library functions go
-    clibrary.c - this is where standard C library functions like printf() are defined 
+    - library_foobar.c - this is where the foobar-specific library functions go
+    - clibrary.c - this is where standard C library functions like printf() are defined 
 
 We'll start by defining a simple function in library_foobar.c. We need to do two things:
 
-    add the function prototype to our list of picoc library functions
-    define the native C implementation of the function 
+    - add the function prototype to our list of picoc library functions
+    - define the native C implementation of the function 
 
 ##The prototype list
 
 Each of the library_XXX.c files defines a list of picoc prototypes for each of the functions it defines. For example:
 
-struct LibraryFunction PlatformLibrary[] =
-{
-    { ShowComplex,  "void ShowComplex(struct complex *)" },
-    { Cpeek,        "int peek(int, int)" },
-    { Cpoke,        "void poke(int, int, int)" },
-    { Crandom,      "int random(int)" },
-    { NULL,         NULL }
-};
+    struct LibraryFunction PlatformLibrary[] =
+    {
+        { ShowComplex,  "void ShowComplex(struct complex *)" },
+        { Cpeek,        "int peek(int, int)" },
+        { Cpoke,        "void poke(int, int, int)" },
+        { Crandom,      "int random(int)" },
+        { NULL,         NULL }
+    };
 
 The first column is the name of the C function. The second column is the function prototype. The "{ NULL, NULL }" line at the end is required.
 The native C function
