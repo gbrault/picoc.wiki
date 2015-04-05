@@ -1,7 +1,8 @@
-#Introduction
+##Introduction
 
 picoc allows you to define your own library functions. These functions are written in C using your system's native C compiler. Since the native C compiler can access the hardware this means you can add functions which give picoc control of your hardware.
-How libraries work
+
+##How libraries work
 
 Your picoc distribution contains two files which are used to define library functions for your system. If your system is called "foobar" you'll be using:
 
@@ -13,7 +14,7 @@ We'll start by defining a simple function in library_foobar.c. We need to do two
     add the function prototype to our list of picoc library functions
     define the native C implementation of the function 
 
-The prototype list
+##The prototype list
 
 Each of the library_XXX.c files defines a list of picoc prototypes for each of the functions it defines. For example:
 
@@ -62,7 +63,7 @@ arrays 	See section below 	Slightly more complicated
 struct 	See section below 	Slightly more complicated
 union 	See section below 	Slightly more complicated
 
-Passing pointers
+##Passing pointers
 
 Pointer parameters are slighty more complicated to access since you have to dereference the pointer to get at the underlying data.
 
@@ -70,7 +71,7 @@ Here's how we dereference a pointer parameter. In this example I'll be reading a
 
     int IntValue = *(int *)Param[0]->Val->NativePointer;
 
-Passing strings / char *
+##Passing strings / char *
 
 In this example I'll be reading a 'char *' parameter. It's pretty similar to the 'int *' example above:
 
@@ -79,7 +80,8 @@ In this example I'll be reading a 'char *' parameter. It's pretty similar to the
 picoc strings work like C strings - they're pointers to arrays of characters, terminated by a null character. Once you have the C char * you can use it just like a normal C string.
 
 Pointers to arrays of other data types work the same way.
-Passing pointers to structures and unions
+
+##Passing pointers to structures and unions
 
 If you're defining library functions which take structures as parameters you'll have to do a little more work. You need to pre-define the structure so the function prototype can refer to it.
 
@@ -136,18 +138,20 @@ void ShowComplex(struct ParseState *Parser, struct Value *ReturnValue, struct Va
 }
 
 Unions work exactly the same way as structures. Define the prototype as "union" rather than "struct" and you're away.
-Returning values
+
+##Returning values
 
 Returning values from library functions is very much like accessing parameters. The type of return values is already set before your native C function is called so all you have to do is fill in the value.
 
 Just as with parameters, ints, chars and enums are stored in ReturnValue->Val->Integer and floating point values are returned in ReturnValue->Val->FP.
-Returning pointers
+
+##Returning pointers
 
 Returning a pointer to a static string or some other allocated data is easy. Your return code will look something like:
 
     ReturnValue->Val->NativePointer = "hello";
 
-Variable numbers of parameters
+##Variable numbers of parameters
 
 You can define your own stdarg-style library functions like printf(). Your function prototype should use "..." in the parameter list to indicate the potential extra parameters just like the standard stdarg system. Here's an example from clibrary.c:
 
