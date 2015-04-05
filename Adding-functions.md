@@ -36,16 +36,20 @@ The native C function is called with these parameters:
 void MyCFunc(struct ParseState *Parser, struct Value *ReturnValue, struct Value **Param, int NumArgs);
 
 -**struct ParseState *Parser** - this contains internal information about the progress of parsing. It's mostly used here so error messages from your function can report the line number where an error occurred.
+
 -**struct Value *ReturnValue** - this points to the place you can put your return value. This is pre-created as a value of the correct return type so all you have to do is store your result here.
+
 -**struct Value **Param** - this points to an array of parameters. These are all pre-checked as being the correct type.
--**int NumArgs** - this is the number of parameters. Normally this will already have been checked and will be exactly what you've defined in your function prototype. It is however possible to define functions with variable numbers of arguments using a stdarg-like "..." method and this is where you find out how many parameters were passed in if you're doing that. 
+
+-**int NumArgs** - this is the number of parameters. Normally this will already have been checked and will be exactly what you've defined in your function prototype. It is however possible to define functions with variable numbers of arguments using a stdarg-like "..." method and this is where you find out how many parameters were passed in if you're doing that.
+
 
 Here's an example function definition of "random" (as defined above):
 
-void Crandom(struct ParseState *Parser, struct Value *ReturnValue, struct Value **Param, int NumArgs)
-{
-    ReturnValue->Val->Integer = random() % Param[0]->Val->Integer;
-}
+    `void Crandom(struct ParseState *Parser, struct Value *ReturnValue, struct Value **Param, int NumArgs)`
+    `{`
+        `ReturnValue->Val->Integer = random() % Param[0]->Val->Integer;`
+    `}`
 
 This function calls "random()" from the C standard library. It accesses an integer parameter and returns an integer value.
 Passing parameters
